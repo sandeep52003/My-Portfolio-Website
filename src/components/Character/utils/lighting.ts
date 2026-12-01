@@ -3,20 +3,35 @@ import { RGBELoader } from "three-stdlib";
 import { gsap } from "gsap";
 
 const setLighting = (scene: THREE.Scene) => {
-  const directionalLight = new THREE.DirectionalLight(0xc7a9ff, 0);
+  const keyLight = new THREE.DirectionalLight(0xfff5ec, 0);
+  keyLight.position.set(2.5, 16, 11);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.width = 1024;
+  keyLight.shadow.mapSize.height = 1024;
+  keyLight.shadow.camera.near = 0.5;
+  keyLight.shadow.camera.far = 50;
+  scene.add(keyLight);
+
+  // Violet rim light matching website accent (#c2a4ff)
+  const directionalLight = new THREE.DirectionalLight(0xc27bff, 0);
   directionalLight.intensity = 0;
-  directionalLight.position.set(-0.47, -0.32, -1);
-  directionalLight.castShadow = true;
-  directionalLight.shadow.mapSize.width = 1024;
-  directionalLight.shadow.mapSize.height = 1024;
-  directionalLight.shadow.camera.near = 0.5;
-  directionalLight.shadow.camera.far = 50;
+  directionalLight.position.set(-4, 15.5, -4);
   scene.add(directionalLight);
 
-  const pointLight = new THREE.PointLight(0xc2a4ff, 0, 100, 3);
-  pointLight.position.set(3, 12, 4);
-  pointLight.castShadow = true;
+  // Cool cyan/indigo cyber rim on opposite edge for hi-tech studio contrast
+  const cyberRimLight = new THREE.DirectionalLight(0x6ecbff, 0);
+  cyberRimLight.position.set(4.5, 14.5, -3.5);
+  scene.add(cyberRimLight);
+
+  const fillLight = new THREE.PointLight(0xfff4ea, 0, 100, 2);
+  fillLight.position.set(-3, 13, 8);
+  scene.add(fillLight);
+
+  const pointLight = new THREE.PointLight(0xd8b4fe, 0, 26, 1.2);
+  pointLight.position.set(0, 11.4, 3.6);
+  pointLight.castShadow = false;
   scene.add(pointLight);
+  const screenWorldPos = new THREE.Vector3();
 
   new RGBELoader()
     .setPath("/models/")
@@ -28,8 +43,12 @@ const setLighting = (scene: THREE.Scene) => {
     });
 
   function setPointLight(screenLight: any) {
-    if (screenLight.material.opacity > 0.9) {
-      pointLight.intensity = screenLight.material.emissiveIntensity * 20;
+    if (screenLight?.material && screenLight.material.opacity > 0.05) {
+      screenWorldPos.set(0, 2.2, -1.7);
+      screenLight.localToWorld(screenWorldPos);
+      pointLight.position.copy(screenWorldPos);
+      const flicker = Math.max(0.6, screenLight.material.emissiveIntensity || 1);
+      pointLight.intensity = screenLight.material.opacity * (18 + flicker * 7);
     } else {
       pointLight.intensity = 0;
     }
@@ -38,12 +57,27 @@ const setLighting = (scene: THREE.Scene) => {
   const ease = "power2.inOut";
   function turnOnLights() {
     gsap.to(scene, {
-      environmentIntensity: 0.64,
+      environmentIntensity: 0.95,
+      duration: duration,
+      ease: ease,
+    });
+    gsap.to(keyLight, {
+      intensity: 1.55,
       duration: duration,
       ease: ease,
     });
     gsap.to(directionalLight, {
-      intensity: 1,
+      intensity: 2.4,
+      duration: duration,
+      ease: ease,
+    });
+    gsap.to(cyberRimLight, {
+      intensity: 1.35,
+      duration: duration,
+      ease: ease,
+    });
+    gsap.to(fillLight, {
+      intensity: 0.65,
       duration: duration,
       ease: ease,
     });
@@ -52,6 +86,13 @@ const setLighting = (scene: THREE.Scene) => {
       opacity: 1,
       delay: 0.2,
       duration: 2,
+    });
+    gsap.to(".character-hud", {
+      opacity: 1,
+      scale: 1,
+      delay: 0.3,
+      duration: 1.6,
+      ease: "power2.out",
     });
   }
 

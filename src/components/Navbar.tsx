@@ -13,9 +13,9 @@ const Navbar = () => {
     smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
-      smooth: 1.7,
-      speed: 1.7,
-      effects: true,
+      smooth: 0.85,
+      speed: 1.1,
+      effects: false,
       autoResize: true,
       ignoreMobileResize: true,
     });
@@ -23,34 +23,40 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
-        }
-      });
-    });
-    window.addEventListener("resize", () => {
+    const onLinkClick = (e: Event) => {
+      if (window.innerWidth > 1024) {
+        e.preventDefault();
+        const elem = e.currentTarget as HTMLAnchorElement;
+        const section = elem.getAttribute("data-href");
+        smoother.scrollTo(section, true, "top top");
+      }
+    };
+    const onResize = () => {
       ScrollSmoother.refresh(true);
-    });
+    };
+
+    const links = document.querySelectorAll(".header ul a");
+    links.forEach((elem) => elem.addEventListener("click", onLinkClick));
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      links.forEach((elem) => elem.removeEventListener("click", onLinkClick));
+      window.removeEventListener("resize", onResize);
+      smoother?.kill();
+    };
   }, []);
   return (
     <>
       <div className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
-          Logo
+          SANDEEP Y G
         </a>
         <a
-          href="mailto:example@mail.com"
+          href="mailto:sandeepsandy52003@gmail.com"
           className="navbar-connect"
           data-cursor="disable"
         >
-          example@mail.com
+          sandeepsandy52003@gmail.com
         </a>
         <ul>
           <li>
@@ -61,6 +67,11 @@ const Navbar = () => {
           <li>
             <a data-href="#work" href="#work">
               <HoverLinks text="WORK" />
+            </a>
+          </li>
+          <li>
+            <a data-href="#techstack" href="#techstack">
+              <HoverLinks text="STACK" />
             </a>
           </li>
           <li>

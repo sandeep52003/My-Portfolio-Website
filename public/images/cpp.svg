@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="512" viewBox="0 0 1024 512">
+  <rect width="1024" height="512" fill="#ffffff"/>
+  <defs>
+    <g id="cppMark">
+      <polygon points="0,-108 94,-54 94,54 0,108 -94,54 -94,-54" fill="#00599C"/>
+      <polygon points="0,-108 94,-54 94,54 0,0" fill="#659AD2" opacity="0.45"/>
+      <polygon points="0,108 -94,54 94,54" fill="#004482" opacity="0.5"/>
+      <text x="-16" y="34" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="108" font-weight="800">C</text>
+      <text x="54" y="14" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="800">++</text>
+    </g>
+  </defs>
+  <use href="#cppMark" transform="translate(256, 256)"/>
+  <use href="#cppMark" transform="translate(768, 256)"/>
+</svg>

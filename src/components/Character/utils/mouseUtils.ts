@@ -43,40 +43,35 @@ export const handleHeadRotation = (
   lerp: (x: number, y: number, t: number) => number
 ) => {
   if (!headBone) return;
+  const baseX = headBone.userData.baseRotX ?? 0;
+  const baseY = headBone.userData.baseRotY ?? 0;
+  const prevOffsetX = headBone.userData.offsetX ?? 0;
+  const prevOffsetY = headBone.userData.offsetY ?? 0;
+
+  let targetOffsetX = 0;
+  let targetOffsetY = 0;
+
   if (window.scrollY < 200) {
-    const maxRotation = Math.PI / 6;
-    headBone.rotation.y = lerp(
-      headBone.rotation.y,
-      mouseX * maxRotation,
-      interpolationY
-    );
-    let minRotationX = -0.3;
-    let maxRotationX = 0.4;
-    if (mouseY > minRotationX) {
-      if (mouseY < maxRotationX) {
-        headBone.rotation.x = lerp(
-          headBone.rotation.x,
-          -mouseY - 0.5 * maxRotation,
-          interpolationX
-        );
-      } else {
-        headBone.rotation.x = lerp(
-          headBone.rotation.x,
-          -maxRotation - 0.5 * maxRotation,
-          interpolationX
-        );
-      }
-    } else {
-      headBone.rotation.x = lerp(
-        headBone.rotation.x,
-        -minRotationX - 0.5 * maxRotation,
-        interpolationX
-      );
-    }
+    const maxRotationY = 0.35;
+    const maxRotationX = 0.2;
+    const clampedY = Math.max(-1, Math.min(1, mouseY));
+    targetOffsetY = mouseX * maxRotationY;
+    targetOffsetX = -clampedY * maxRotationX;
+  } else if (window.innerWidth > 1024) {
+    targetOffsetX = -0.12;
+    targetOffsetY = -0.25;
+  }
+
+  const nextOffsetX = lerp(prevOffsetX, targetOffsetX, interpolationX);
+  const nextOffsetY = lerp(prevOffsetY, targetOffsetY, interpolationY);
+  headBone.userData.offsetX = nextOffsetX;
+  headBone.userData.offsetY = nextOffsetY;
+
+  if (headBone.userData.hasBakedTrack) {
+    headBone.rotation.x += nextOffsetX;
+    headBone.rotation.y += nextOffsetY;
   } else {
-    if (window.innerWidth > 1024) {
-      headBone.rotation.x = lerp(headBone.rotation.x, -0.4, 0.03);
-      headBone.rotation.y = lerp(headBone.rotation.y, -0.3, 0.03);
-    }
+    headBone.rotation.x = baseX + nextOffsetX;
+    headBone.rotation.y = baseY + nextOffsetY;
   }
 };

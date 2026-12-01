@@ -21,7 +21,7 @@ export function setCharTimeline(
   const tl2 = gsap.timeline({
     scrollTrigger: {
       trigger: ".about-section",
-      start: "center 55%",
+      start: "center 35%",
       end: "bottom top",
       scrub: true,
       invalidateOnRefresh: true,
@@ -37,18 +37,28 @@ export function setCharTimeline(
     },
   });
   let screenLight: any, monitor: any;
-  character?.children.forEach((object: any) => {
-    if (object.name === "Plane004") {
-      object.children.forEach((child: any) => {
-        child.material.transparent = true;
-        child.material.opacity = 0;
-        if (child.material.name === "Material.027") {
-          monitor = child;
-          child.material.color.set("#FFFFFF");
+  const deskScene = character?.getObjectByName("deskScene");
+  const avatarScene = character?.getObjectByName("avatarScene");
+  character?.traverse((object: any) => {
+    if (object.name === "Plane004" || object.name === "Plane.004") {
+      const targets = object.children?.length ? object.children : [object];
+      targets.forEach((child: any) => {
+        if (child.material) {
+          const mats = Array.isArray(child.material)
+            ? child.material
+            : [child.material];
+          mats.forEach((mat: any) => {
+            mat.transparent = true;
+            mat.opacity = 0;
+            if (mat.name === "Material.027") {
+              monitor = child;
+              mat.color.set("#FFFFFF");
+            }
+          });
         }
       });
     }
-    if (object.name === "screenlight") {
+    if (object.name === "screenlight" && object.material) {
       object.material.transparent = true;
       object.material.opacity = 0;
       object.material.emissive.set("#C8BFFF");
@@ -60,7 +70,9 @@ export function setCharTimeline(
       screenLight = object;
     }
   });
-  let neckBone = character?.getObjectByName("spine005");
+  let neckBone =
+    character?.getObjectByName("Neck") ||
+    character?.getObjectByName("spine005");
   if (window.innerWidth > 1024) {
     if (character) {
       tl1
@@ -71,42 +83,104 @@ export function setCharTimeline(
         .to(".landing-container", { y: "40%", duration: 0.8 }, 0)
         .fromTo(".about-me", { y: "-50%" }, { y: "0%" }, 0);
 
+      if (avatarScene) {
+        avatarScene.userData.sitProgress = 0;
+      }
+
       tl2
         .to(
           camera.position,
-          { z: 75, y: 8.4, duration: 6, delay: 2, ease: "power3.inOut" },
+          { z: 75, y: 8.4, duration: 5.5, delay: 1.8, ease: "power3.inOut" },
           0
         )
-        .to(".about-section", { y: "30%", duration: 6 }, 0)
-        .to(".about-section", { opacity: 0, delay: 3, duration: 2 }, 0)
+        .to(".about-section", { y: "28%", duration: 5.5, delay: 0.6 }, 0)
+        .to(".about-section", { opacity: 0, delay: 2.8, duration: 2 }, 0)
         .fromTo(
           ".character-model",
           { pointerEvents: "inherit" },
-          { pointerEvents: "none", x: "-12%", delay: 2, duration: 5 },
+          { pointerEvents: "none", x: "-12%", delay: 2, duration: 4.5 },
           0
         )
-        .to(character.rotation, { y: 0.92, x: 0.12, delay: 3, duration: 3 }, 0)
-        .to(neckBone!.rotation, { x: 0.6, delay: 2, duration: 3 }, 0)
-        .to(monitor.material, { opacity: 1, duration: 0.8, delay: 3.2 }, 0)
-        .to(screenLight.material, { opacity: 1, duration: 0.8, delay: 4.5 }, 0)
+        .to(
+          character.rotation,
+          { y: 0.92, x: 0.12, delay: 2.5, duration: 3, ease: "power2.inOut" },
+          0
+        )
         .fromTo(
           ".what-box-in",
           { display: "none" },
-          { display: "flex", duration: 0.1, delay: 6 },
-          0
-        )
-        .fromTo(
-          monitor.position,
-          { y: -10, z: 2 },
-          { y: 0, z: 0, delay: 1.5, duration: 3 },
+          { display: "flex", duration: 0.1, delay: 5.4 },
           0
         )
         .fromTo(
           ".character-rim",
           { opacity: 1, scaleX: 1.4 },
-          { opacity: 0, scale: 0, y: "-70%", duration: 5, delay: 2 },
+          { opacity: 0, scale: 0, y: "-70%", duration: 4.5, delay: 2.2 },
           0.3
+        )
+        .to(
+          ".character-hud",
+          { opacity: 0, scale: 0.7, duration: 0.8, delay: 1.8 },
+          0
         );
+
+      if (deskScene) {
+        tl2
+          .set(deskScene, { visible: true }, 2.2)
+          .fromTo(
+            deskScene.position,
+            { y: -5.5 },
+            { y: 0, delay: 2.2, duration: 2.5, ease: "power2.out" },
+            0
+          );
+      }
+      if (avatarScene) {
+        tl2
+          .to(
+            avatarScene.userData,
+            { sitProgress: 1, delay: 2.0, duration: 2.8, ease: "power2.inOut" },
+            0
+          )
+          .to(
+            avatarScene.position,
+            {
+              y: 0.15,
+              z: -0.15,
+              delay: 2.0,
+              duration: 2.8,
+              ease: "power2.inOut",
+            },
+            0
+          )
+          .to(
+            avatarScene.scale,
+            {
+              x: 6.75,
+              y: 6.75,
+              z: 6.75,
+              delay: 2.0,
+              duration: 2.8,
+              ease: "power2.inOut",
+            },
+            0
+          );
+      }
+      if (neckBone) {
+        tl2.to(neckBone.rotation, { x: 0.25, delay: 3.2, duration: 2.5 }, 0);
+      }
+      if (monitor) {
+        tl2
+          .to(monitor.material, { opacity: 1, duration: 0.9, delay: 3.8 }, 0)
+          .fromTo(
+            monitor.position,
+            { y: -10, z: 2 },
+            { y: 0, z: 0, delay: 3.2, duration: 2.0 },
+            0
+          );
+      }
+      if (screenLight) {
+        tl2.to(screenLight.material, { opacity: 1, duration: 1, delay: 4.0 }, 0);
+      }
 
       tl3
         .fromTo(
@@ -177,7 +251,7 @@ export function setAllTimeline() {
     careerTimeline.fromTo(
       ".career-section",
       { y: 0 },
-      { y: "20%", duration: 0.5, delay: 0.2 },
+      { y: 0, duration: 0.5, delay: 0.2 },
       0
     );
   } else {

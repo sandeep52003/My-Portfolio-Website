@@ -88,23 +88,23 @@ const WhatIDo = () => {
 
             <div className="what-content-in">
               <h3>DEVELOP</h3>
-              <h4>Description</h4>
+              <h4>Software &amp; Backend</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae.
+                Building a strong foundation in Python, SQL, Object-Oriented
+                Programming, and web technologies through hands-on projects and
+                logical problem solving.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Skillset &amp; Tools</h5>
               <div className="what-content-flex">
+                <div className="what-tags">Python</div>
+                <div className="what-tags">SQL</div>
                 <div className="what-tags">JavaScript</div>
-                <div className="what-tags">TypeScript</div>
-                <div className="what-tags">Three.js</div>
-                <div className="what-tags">React</div>
-                <div className="what-tags">Css</div>
-                <div className="what-tags">Node.js</div>
-                <div className="what-tags">Next.js</div>
-                <div className="what-tags">Express.js</div>
-                <div className="what-tags">PHP</div>
-                <div className="what-tags">MySql</div>
+                <div className="what-tags">OOP</div>
+                <div className="what-tags">Backend Dev</div>
+                <div className="what-tags">Web Dev</div>
+                <div className="what-tags">Git</div>
+                <div className="what-tags">GitHub</div>
+                <div className="what-tags">Problem Solving</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -128,22 +128,23 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>DESIGN</h3>
-              <h4>Description</h4>
+              <h3>LEARN &amp; BUILD</h3>
+              <h4>Certifications &amp; Languages</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae
+                B.E. Electronics &amp; Communication Engineering graduate
+                continuously upskilling in Artificial Intelligence, relational
+                databases, and software fundamentals.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Certifications &amp; Languages</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Blender</div>
-                <div className="what-tags">Zbrush</div>
-                <div className="what-tags">UI Design</div>
-                <div className="what-tags">Motion</div>
-                <div className="what-tags">Rigging</div>
-                <div className="what-tags">3D Animation</div>
-                <div className="what-tags">Character Design</div>
-                <div className="what-tags">Modelling</div>
+                <div className="what-tags">AWS Cloud Practitioner</div>
+                <div className="what-tags">Git &amp; GitHub with AI</div>
+                <div className="what-tags">SQL &amp; Databases 101</div>
+                <div className="what-tags">JavaScript Essentials 1</div>
+                <div className="what-tags">Satellite Workshop</div>
+                <div className="what-tags">English</div>
+                <div className="what-tags">Hindi</div>
+                <div className="what-tags">Kannada</div>
               </div>
               <div className="what-arrow"></div>
             </div>

@@ -70,7 +70,6 @@
   font-weight: 400;
   letter-spacing: 0.7px;
   font-size: 20px;
-  text-transform: capitalize;
   margin: 10px 0px;
   color: var(--accentColor);
 }
@@ -137,8 +136,8 @@
   }
   .career-info h4 {
     font-size: 22px;
-    line-height: 24px;
-    width: 180px;
+    line-height: 26px;
+    width: auto;
   }
   .career-info h5 {
     font-size: 17px;

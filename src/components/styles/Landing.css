@@ -97,6 +97,53 @@
   transform: translate(-50%, 100%) scale(1.4);
   opacity: 0;
 }
+.character-hud {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -44%) scale(0.92);
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  border: 1px solid rgba(194, 164, 255, 0.25);
+  box-shadow: 0 0 60px rgba(138, 75, 255, 0.22),
+    inset 0 0 50px rgba(110, 203, 255, 0.08);
+  background: radial-gradient(
+    circle,
+    rgba(194, 164, 255, 0.1) 0%,
+    rgba(110, 203, 255, 0.04) 45%,
+    transparent 72%
+  );
+}
+.character-hud::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  border: 1px dashed rgba(194, 164, 255, 0.3);
+  animation: hudSpin 28s linear infinite;
+}
+.character-hud::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(110, 203, 255, 0.18);
+  border-top-color: rgba(194, 164, 255, 0.65);
+  border-bottom-color: rgba(110, 203, 255, 0.55);
+  animation: hudSpin 16s linear infinite reverse;
+}
+@keyframes hudSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
 .character-model {
   height: 80%;
   height: 80vh;
@@ -292,10 +339,13 @@ h2.landing-info-h2 {
   }
 }
 @media screen and (min-width: 1025px) {
+  #smooth-wrapper {
+    z-index: 2;
+  }
   .character-model {
     height: 100vh;
     bottom: 0;
-    z-index: 11;
+    z-index: 1;
     position: fixed;
   }
   .character-model::after,

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="512" viewBox="0 0 1024 512">
+  <rect width="1024" height="512" fill="#ffffff"/>
+  <defs>
+    <g id="fastapiMark">
+      <circle cx="0" cy="-22" r="88" fill="#009688"/>
+      <path fill="#ffffff" d="M8,-78 L-42,-16 L-4,-16 L-18,34 L42,-28 L4,-28 Z"/>
+      <text x="0" y="114" text-anchor="middle" fill="#009688" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700">FastAPI</text>
+    </g>
+  </defs>
+  <use href="#fastapiMark" transform="translate(256, 245)"/>
+  <use href="#fastapiMark" transform="translate(768, 245)"/>
+</svg>

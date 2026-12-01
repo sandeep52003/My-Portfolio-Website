@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="512" viewBox="0 0 1024 512">
+  <rect width="1024" height="512" fill="#ffffff"/>
+  <defs>
+    <g id="cMark">
+      <polygon points="0,-108 94,-54 94,54 0,108 -94,54 -94,-54" fill="#283593"/>
+      <polygon points="0,-108 94,-54 94,54 0,0" fill="#5C6BC0" opacity="0.5"/>
+      <polygon points="0,108 -94,54 94,54" fill="#1A237E" opacity="0.45"/>
+      <circle cx="0" cy="0" r="62" fill="none" stroke="#ffffff" stroke-width="24" stroke-dasharray="298 100" stroke-dashoffset="-48"/>
+    </g>
+  </defs>
+  <use href="#cMark" transform="translate(256, 256)"/>
+  <use href="#cMark" transform="translate(768, 256)"/>
+</svg>
