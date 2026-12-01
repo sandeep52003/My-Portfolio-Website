@@ -28,8 +28,11 @@ const Scene = () => {
       let loadedCharacter: THREE.Object3D | null = null;
 
       let rect = containerEl.getBoundingClientRect();
-      let container = { width: rect.width, height: rect.height };
-      const aspect = container.width / container.height;
+      let container = {
+        width: rect.width || window.innerWidth,
+        height: rect.height || window.innerHeight,
+      };
+      const aspect = container.width / Math.max(1, container.height);
       const scene = sceneRef.current;
 
       let renderer: THREE.WebGLRenderer;
@@ -105,6 +108,12 @@ const Scene = () => {
             }, 2500);
           });
           window.addEventListener("resize", onResize);
+        } else {
+          progress.loaded();
+        }
+      }).catch(() => {
+        if (!isDisposed) {
+          progress.loaded();
         }
       });
 
