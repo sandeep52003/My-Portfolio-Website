@@ -2,24 +2,27 @@ import { useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
-import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
 import "./styles/Navbar.css";
 
-gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
-export let smoother: ScrollSmoother;
+gsap.registerPlugin(ScrollTrigger);
+
+export const smoother = {
+  paused(value: boolean) {
+    document.body.style.overflowY = value ? "hidden" : "auto";
+  },
+  scrollTop(top: number) {
+    window.scrollTo({ top, behavior: "auto" });
+  },
+  scrollTo(target: string | null) {
+    if (!target) return;
+    const el = document.querySelector(target);
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  },
+  kill() {},
+};
 
 const Navbar = () => {
   useEffect(() => {
-    smoother = ScrollSmoother.create({
-      wrapper: "#smooth-wrapper",
-      content: "#smooth-content",
-      smooth: 0.85,
-      speed: 1.1,
-      effects: false,
-      autoResize: true,
-      ignoreMobileResize: true,
-    });
-
     smoother.scrollTop(0);
     smoother.paused(true);
 
@@ -28,11 +31,11 @@ const Navbar = () => {
         e.preventDefault();
         const elem = e.currentTarget as HTMLAnchorElement;
         const section = elem.getAttribute("data-href");
-        smoother.scrollTo(section, true, "top top");
+        smoother.scrollTo(section);
       }
     };
     const onResize = () => {
-      ScrollSmoother.refresh(true);
+      ScrollTrigger.refresh(true);
     };
 
     const links = document.querySelectorAll(".header ul a");
@@ -42,7 +45,7 @@ const Navbar = () => {
     return () => {
       links.forEach((elem) => elem.removeEventListener("click", onLinkClick));
       window.removeEventListener("resize", onResize);
-      smoother?.kill();
+      smoother.kill();
     };
   }, []);
   return (
