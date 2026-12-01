@@ -37,7 +37,8 @@
   height: 500px;
   margin-left: 200px;
   position: relative;
-  display: none;
+  display: flex;
+  will-change: opacity;
 }
 .what-content {
   width: 450px;

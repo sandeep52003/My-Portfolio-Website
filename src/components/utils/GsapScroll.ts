@@ -14,7 +14,7 @@ export function setCharTimeline(
       trigger: ".landing-section",
       start: "top top",
       end: "bottom top",
-      scrub: true,
+      scrub: 0.9,
       invalidateOnRefresh: true,
     },
   });
@@ -23,7 +23,7 @@ export function setCharTimeline(
       trigger: ".about-section",
       start: "center 35%",
       end: "bottom top",
-      scrub: true,
+      scrub: 0.9,
       invalidateOnRefresh: true,
     },
   });
@@ -32,7 +32,7 @@ export function setCharTimeline(
       trigger: ".whatIDO",
       start: "top top",
       end: "bottom top",
-      scrub: true,
+      scrub: 0.9,
       invalidateOnRefresh: true,
     },
   });
@@ -108,8 +108,8 @@ export function setCharTimeline(
         )
         .fromTo(
           ".what-box-in",
-          { display: "none" },
-          { display: "flex", duration: 0.1, delay: 5.4 },
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 0.8, delay: 5.0 },
           0
         )
         .fromTo(
@@ -201,7 +201,12 @@ export function setCharTimeline(
           end: "bottom top",
         },
       });
-      tM2.to(".what-box-in", { display: "flex", duration: 0.1, delay: 0 }, 0);
+      tM2.fromTo(
+        ".what-box-in",
+        { autoAlpha: 0 },
+        { autoAlpha: 1, duration: 0.4, delay: 0 },
+        0
+      );
     }
   }
 }
@@ -212,7 +217,7 @@ export function setAllTimeline() {
       trigger: ".career-section",
       start: "top 30%",
       end: "100% center",
-      scrub: true,
+      scrub: 0.9,
       invalidateOnRefresh: true,
     },
   });

@@ -12,6 +12,7 @@ import {
 } from "./utils/mouseUtils";
 import setAnimations from "./utils/animationUtils";
 import { setProgress } from "../Loading";
+import { setAllTimeline } from "../utils/GsapScroll";
 
 const Scene = () => {
   const canvasDiv = useRef<HTMLDivElement | null>(null);
@@ -42,15 +43,18 @@ const Scene = () => {
           antialias: true,
         });
       } catch {
+        setAllTimeline();
         setLoading(100);
         return;
       }
       renderer.setSize(container.width, container.height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, window.innerWidth <= 1024 ? 1 : 1.35)
+      );
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
       renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
       containerEl.appendChild(renderer.domElement);
 
       const camera = new THREE.PerspectiveCamera(14.5, aspect, 0.1, 1000);
@@ -140,18 +144,24 @@ const Scene = () => {
         });
       };
 
-      document.addEventListener("mousemove", onMouseMove);
+      document.addEventListener("mousemove", onMouseMove, { passive: true });
       const landingDiv = document.getElementById("landingDiv");
       if (landingDiv) {
-        landingDiv.addEventListener("touchstart", onTouchStart);
-        landingDiv.addEventListener("touchend", onTouchEnd);
+        landingDiv.addEventListener("touchstart", onTouchStart, {
+          passive: true,
+        });
+        landingDiv.addEventListener("touchend", onTouchEnd, { passive: true });
       }
       const animate = () => {
         if (isDisposed) return;
         animationFrameId = requestAnimationFrame(animate);
-        const delta = clock.getDelta();
-        // Skip WebGL draw calls once scrolled past the 3D character sections on desktop
-        if (window.innerWidth > 1024 && window.scrollY > window.innerHeight * 2.7) {
+        const delta = Math.min(clock.getDelta(), 0.05);
+        // Skip WebGL draw calls once scrolled past the 3D character sections
+        const offscreenLimit =
+          window.innerWidth > 1024
+            ? window.innerHeight * 2.7
+            : window.innerHeight * 1.35;
+        if (window.scrollY > offscreenLimit) {
           return;
         }
         if (mixer) {

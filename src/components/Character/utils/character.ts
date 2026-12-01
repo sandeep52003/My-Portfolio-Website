@@ -60,14 +60,14 @@ const setCharacter = (
         avatarScene.traverse((child: any) => {
           if (child.isMesh) {
             const mesh = child as THREE.Mesh;
-            child.castShadow = true;
+            const mat = mesh.material as THREE.MeshStandardMaterial;
+            const isGlasses = mat?.name === "avaturn_glasses_1_material";
+            child.castShadow = !isGlasses;
             child.receiveShadow = true;
             mesh.frustumCulled = true;
-            const mat = mesh.material as THREE.MeshStandardMaterial;
             if (mat) {
-              mat.envMapIntensity =
-                mat.name === "avaturn_glasses_1_material" ? 1.8 : 1.15;
-              if (mat.name === "avaturn_glasses_1_material") {
+              mat.envMapIntensity = isGlasses ? 1.8 : 1.15;
+              if (isGlasses) {
                 mat.depthWrite = false;
               }
             }
@@ -78,14 +78,13 @@ const setCharacter = (
         // Extract desk, chair, laptop/monitor, keyboard & screenlight from character.glb
         const deskScene = deskGltf.scene;
         deskScene.name = "deskScene";
-        deskScene.visible = false;
         deskScene.traverse((child: any) => {
           if (OLD_AVATAR_NODES.has(child.name) || child.isSkinnedMesh) {
             child.visible = false;
             return;
           }
           if (child.isMesh) {
-            child.castShadow = true;
+            child.castShadow = false;
             child.receiveShadow = true;
             child.frustumCulled = true;
           }
@@ -95,6 +94,7 @@ const setCharacter = (
         rootGroup.userData.deskScene = deskScene;
         rootGroup.userData.deskAnimations = deskGltf.animations || [];
 
+        // Keep deskScene visible during shader pre-compilation so toggling it mid-scroll has zero stall
         try {
           const gl = renderer.getContext();
           if (gl && !gl.isContextLost()) {
@@ -103,6 +103,7 @@ const setCharacter = (
         } catch {
           // Ignore compileAsync errors if StrictMode disposed the renderer before load resolved
         }
+        deskScene.visible = false;
 
         const combinedGltf: GLTF = {
           ...avatarGltf,

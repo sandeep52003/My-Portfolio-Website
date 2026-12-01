@@ -36,7 +36,9 @@ const imageUrls = [
 ];
 const textures = imageUrls.map((url) => textureLoader.load(url));
 
-const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
+const sphereGeometry = new THREE.SphereGeometry(1, 20, 20);
+const impulseVec = new THREE.Vector3();
+const pointerTargetVec = new THREE.Vector3();
 
 const spheres = [...Array(30)].map(() => ({
   scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
@@ -46,7 +48,7 @@ type SphereProps = {
   vec?: THREE.Vector3;
   scale: number;
   r?: typeof THREE.MathUtils.randFloatSpread;
-  material: THREE.MeshPhysicalMaterial;
+  material: THREE.MeshStandardMaterial;
   isActive: boolean;
 };
 
@@ -61,19 +63,14 @@ function SphereGeo({
 
   useFrame((_state, delta) => {
     if (!isActive || !api.current) return;
-    delta = Math.min(0.1, delta);
-    const impulse = vec
-      .copy(api.current.translation())
-      .normalize()
-      .multiply(
-        new THREE.Vector3(
-          -50 * delta * scale,
-          -150 * delta * scale,
-          -50 * delta * scale
-        )
-      );
-
-    api.current.applyImpulse(impulse, true);
+    const dt = Math.min(0.05, delta);
+    vec.copy(api.current.translation()).normalize();
+    impulseVec.set(
+      vec.x * -50 * dt * scale,
+      vec.y * -150 * dt * scale,
+      vec.z * -50 * dt * scale
+    );
+    api.current.applyImpulse(impulseVec, true);
   });
 
   return (
@@ -92,8 +89,6 @@ function SphereGeo({
         args={[0.15 * scale, 0.275 * scale]}
       />
       <mesh
-        castShadow
-        receiveShadow
         scale={scale}
         geometry={sphereGeometry}
         material={material}
@@ -113,14 +108,12 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
 
   useFrame(({ pointer, viewport }) => {
     if (!isActive) return;
-    const targetVec = vec.lerp(
-      new THREE.Vector3(
-        (pointer.x * viewport.width) / 2,
-        (pointer.y * viewport.height) / 2,
-        0
-      ),
-      0.2
+    pointerTargetVec.set(
+      (pointer.x * viewport.width) / 2,
+      (pointer.y * viewport.height) / 2,
+      0
     );
+    const targetVec = vec.lerp(pointerTargetVec, 0.2);
     ref.current?.setNextKinematicTranslation(targetVec);
   });
 
@@ -145,7 +138,7 @@ const TechStack = () => {
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => setIsVisible(entry.isIntersecting),
-      { rootMargin: "300px 0px" }
+      { rootMargin: "50px 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -154,14 +147,13 @@ const TechStack = () => {
   const materials = useMemo(() => {
     return textures.map(
       (texture) =>
-        new THREE.MeshPhysicalMaterial({
+        new THREE.MeshStandardMaterial({
           map: texture,
           emissive: "#ffffff",
           emissiveMap: texture,
           emissiveIntensity: 0.3,
-          metalness: 0.5,
-          roughness: 1,
-          clearcoat: 0.1,
+          metalness: 0.45,
+          roughness: 0.9,
         })
     );
   }, []);
@@ -172,10 +164,15 @@ const TechStack = () => {
 
       <CanvasErrorBoundary>
         <Canvas
-          shadows
           frameloop={isVisible ? "always" : "demand"}
-          dpr={[1, 1.5]}
-          gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
+          dpr={[1, 1.25]}
+          gl={{
+            alpha: true,
+            stencil: false,
+            depth: false,
+            antialias: false,
+            powerPreference: "high-performance",
+          }}
           camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
           onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
           className="tech-canvas"
@@ -186,8 +183,6 @@ const TechStack = () => {
             penumbra={1}
             angle={0.2}
             color="white"
-            castShadow
-            shadow-mapSize={[512, 512]}
           />
           <directionalLight position={[0, 5, -4]} intensity={2} />
           <Physics gravity={[0, 0, 0]} paused={!isVisible}>
@@ -206,8 +201,15 @@ const TechStack = () => {
             environmentIntensity={0.5}
             environmentRotation={[0, 4, 2]}
           />
-          <EffectComposer enableNormalPass={false}>
-            <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
+          <EffectComposer enableNormalPass={false} multisampling={0}>
+            <N8AO
+              color="#0f002c"
+              aoRadius={2}
+              intensity={1.15}
+              halfRes
+              aoSamples={4}
+              denoiseSamples={2}
+            />
           </EffectComposer>
         </Canvas>
       </CanvasErrorBoundary>

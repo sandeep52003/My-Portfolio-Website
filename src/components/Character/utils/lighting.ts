@@ -6,8 +6,8 @@ const setLighting = (scene: THREE.Scene) => {
   const keyLight = new THREE.DirectionalLight(0xfff5ec, 0);
   keyLight.position.set(2.5, 16, 11);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.width = 1024;
-  keyLight.shadow.mapSize.height = 1024;
+  keyLight.shadow.mapSize.width = 512;
+  keyLight.shadow.mapSize.height = 512;
   keyLight.shadow.camera.near = 0.5;
   keyLight.shadow.camera.far = 50;
   scene.add(keyLight);
