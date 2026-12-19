@@ -15,7 +15,7 @@
   <p>
     <a href="mailto:sandeepsandy52003@gmail.com">Email</a> •
     <a href="https://github.com/sandeep52003">GitHub</a> •
-    <a href="https://www.linkedin.com/in/sandeep-y-g">LinkedIn</a> •
+    <a href="https://www.linkedin.com/in/sandeep-y-g-329748241/">LinkedIn</a> •
     <a href="https://www.instagram.com/itz__sandeep_46_">Instagram</a>
   </p>
 
@@ -98,7 +98,7 @@ npm run build
 
 ## 🙏 Credits & License
 
-- Original base portfolio structure and open-source learning template by **Moncy Yohannan**.
+- Original base portfolio structure and open-source learning template by **Moncy Yohannan**; this repository contains personal customizations and should be considered a modified template-based project, not a fully original design from scratch.
 - Customizations, 3D avatar integration, personal content, certifications, and technology stack updates tailored for **Sandeep Y G**.
 - Licensed under the Personal Portfolio License (PPL) v1.0. See [LICENSE](./LICENSE) for details.
 
